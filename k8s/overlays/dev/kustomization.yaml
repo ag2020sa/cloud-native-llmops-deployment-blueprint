@@ -1,0 +1,13 @@
+resources:
+  - ../../base
+  - secret-dev.yaml
+
+namespace: llmops-rag
+
+labels:
+  - pairs:
+      environment: dev
+    includeSelectors: true
+
+patches:
+  - path: patch-configmap.yaml

@@ -1,0 +1,37 @@
+sources:
+  - source_id: demo_hr_policy
+    document_title: Demo HR Policy
+    language: ar
+    classification: synthetic_demo
+    source_version: v1
+    text: "يجب أن تكون الإجابات المتعلقة بالموارد البشرية مبنية على مصدر موثق ومصحوبة بإخلاء مسؤولية عند الحاجة."
+  - source_id: demo_security_policy
+    document_title: Demo Security Policy
+    language: ar
+    classification: synthetic_demo
+    source_version: v1
+    text: "يمنع إدخال البيانات الشخصية الحساسة في المطالبات أو السجلات دون إخفاء أو تقليل البيانات."
+  - source_id: demo_model_gateway_policy
+    document_title: Demo Model Gateway Policy
+    language: ar
+    classification: synthetic_demo
+    source_version: v1
+    text: "يجب أن تمر كل طلبات النماذج عبر بوابة النموذج لتسجيل المزود واسم النموذج ونسخة الموجه وقرار التوجيه."
+  - source_id: demo_evaluation_policy
+    document_title: Demo Evaluation Policy
+    language: ar
+    classification: synthetic_demo
+    source_version: v1
+    text: "يجب أن تفشل بوابة التقييم عند انخفاض تغطية الاستشهادات أو دقة الاسترجاع أو فشل اختبارات السلامة العربية."
+  - source_id: demo_runtime_policy
+    document_title: Demo Runtime Readiness Policy
+    language: ar
+    classification: synthetic_demo
+    source_version: v1
+    text: "يجب أن تتحقق الجاهزية من Qdrant وRedis وPostgreSQL وبوابة النموذج والإعدادات المطلوبة قبل اعتبار الخدمة جاهزة."
+  - source_id: demo_audit_policy
+    document_title: Demo Audit Retention Policy
+    language: ar
+    classification: synthetic_demo
+    source_version: v1
+    text: "تخزين التدقيق المحلي بصيغة JSONL مخصص للديمو، أما الإنتاج فيحتاج مخزن تدقيق append-only أو immutable مع سياسة احتفاظ واضحة."

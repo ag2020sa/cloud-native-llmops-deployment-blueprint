@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llmops-rag-api
+  namespace: llmops-rag
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: llmops-rag-api
+  template:
+    metadata:
+      labels:
+        app: llmops-rag-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/example/llmops-rag-api:0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: llmops-rag-config
+            - secretRef:
+                name: llmops-rag-secrets
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"

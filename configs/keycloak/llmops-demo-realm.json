@@ -1,0 +1,109 @@
+{
+  "realm": "llmops-demo",
+  "enabled": true,
+  "displayName": "LLMOps Demo Realm",
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Demo administrator role for protected index/evaluation routes."
+      },
+      {
+        "name": "viewer",
+        "description": "Demo read-only role for UI/session checks."
+      },
+      {
+        "name": "rag_user",
+        "description": "Demo role for source-grounded RAG requests."
+      },
+      {
+        "name": "evaluator",
+        "description": "Demo role for evaluation gate execution."
+      },
+      {
+        "name": "security_admin",
+        "description": "Demo role for audit/security investigation routes."
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "llmops-api",
+      "name": "LLMOps API",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8000/ui/*",
+        "http://127.0.0.1:8000/ui/*",
+        "http://localhost:18080/ui/*",
+        "http://127.0.0.1:18080/ui/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        "http://localhost:18080",
+        "http://127.0.0.1:18080"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "web-origins",
+        "acr",
+        "profile",
+        "roles"
+      ],
+      "optionalClientScopes": [
+        "email",
+        "offline_access"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "demo-admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Admin",
+      "email": "demo-admin@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change-me-demo-admin",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "admin",
+        "viewer",
+        "rag_user",
+        "evaluator",
+        "security_admin"
+      ]
+    },
+    {
+      "username": "demo-viewer",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Demo",
+      "lastName": "Viewer",
+      "email": "demo-viewer@example.test",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "change-me-demo-viewer",
+          "temporary": true
+        }
+      ],
+      "realmRoles": [
+        "viewer",
+        "rag_user"
+      ]
+    }
+  ]
+}

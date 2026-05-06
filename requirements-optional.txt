@@ -1,0 +1,9 @@
+-r requirements.txt
+
+# Optional local semantic embedding adapter.
+# This is intentionally not installed by default to keep portfolio smoke tests light.
+sentence-transformers>=3.0
+
+# Optional document parser adapters for richer admin intake.
+pypdf>=4.0
+python-docx>=1.1

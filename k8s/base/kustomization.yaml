@@ -1,0 +1,13 @@
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - deployment-api.yaml
+  - service-api.yaml
+  - ingress.yaml
+  - hpa.yaml
+  - networkpolicy.yaml
+  - qdrant-statefulset.yaml
+  - redis-deployment.yaml
+  - postgres-statefulset.yaml
+  - otel-collector.yaml
+# Do not apply secret.example.yaml directly in production.

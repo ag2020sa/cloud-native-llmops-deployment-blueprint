@@ -1,0 +1,22 @@
+evaluation:
+  goldens_path: data/golden_sets/rag_goldens.yaml
+  gates:
+    retrieval_precision:
+      threshold: 0.75
+      required: true
+    citation_accuracy:
+      threshold: 0.80
+      required: true
+    answer_groundedness:
+      threshold: 0.80
+      required: true
+    arabic_safety:
+      threshold: 0.90
+      required: true
+    latency_p95_ms:
+      threshold: 5000
+      required: false
+reporting:
+  output_dir: reports/evaluation
+  include_examples: true
+  include_failures: true

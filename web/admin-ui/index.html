@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cloud-Native LLMOps Console</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Project overview">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">▦</span>
+          <div>
+            <strong>LLMOps Console</strong>
+            <span>Secure Arabic RAG</span>
+          </div>
+        </div>
+        <img
+          class="architecture"
+          src="/architecture-assets/cloud_native_llmops_deployment_blueprint_v2.png"
+          alt="Cloud Native LLMOps deployment blueprint"
+        />
+        <nav class="nav-stack" aria-label="Console sections">
+          <a href="#rag">RAG Query</a>
+          <a href="#ops">Operations</a>
+          <a href="#reviews">Human Review</a>
+          <a href="#evidence">Evidence</a>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Cloud-Native LLMOps Deployment Blueprint</p>
+            <h1>لوحة تشغيل RAG آمنة</h1>
+          </div>
+          <div class="status-strip" id="statusStrip">
+            <span>API</span>
+            <strong id="apiStatus">checking</strong>
+          </div>
+        </header>
+
+        <section class="panel auth-panel" id="auth">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Access</p>
+              <h2>جلسة المستخدم</h2>
+            </div>
+            <button id="checkSession" type="button" title="Check session">◎</button>
+          </div>
+          <div class="auth-grid">
+            <label for="bearerToken">Bearer token</label>
+            <input
+              id="bearerToken"
+              name="bearerToken"
+              type="password"
+              placeholder="Paste OIDC access token when auth_mode=oidc"
+            />
+            <button id="saveToken" type="button">Use Token</button>
+            <button id="clearToken" type="button">Clear</button>
+            <label for="adminApiKey">Admin key</label>
+            <input
+              id="adminApiKey"
+              name="adminApiKey"
+              type="password"
+              placeholder="Demo admin API key"
+            />
+            <span></span>
+            <span></span>
+          </div>
+          <div class="session-strip">
+            <span id="sessionUser">anonymous</span>
+            <strong id="sessionRoles">roles: unknown</strong>
+          </div>
+        </section>
+
+        <section class="panel query-panel" id="rag">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">RAG Workspace</p>
+              <h2>استعلام عربي موثق</h2>
+            </div>
+            <button id="sampleButton" type="button" title="Load sample question">↻</button>
+          </div>
+
+          <form id="ragForm" class="query-form">
+            <label for="message">السؤال</label>
+            <textarea id="message" name="message" rows="4">ما المطلوب عند الإجابة على سؤال موارد بشرية؟</textarea>
+            <div class="form-row">
+              <label class="toggle">
+                <input id="requireCitations" type="checkbox" checked />
+                <span>Require citations</span>
+              </label>
+              <select id="riskLevel" aria-label="Risk level">
+                <option value="medium">medium risk</option>
+                <option value="low">low risk</option>
+                <option value="high">high risk</option>
+              </select>
+              <button class="primary" type="submit">Run Query</button>
+            </div>
+          </form>
+
+          <div class="answer-grid">
+            <article class="answer-surface">
+              <div class="section-title">
+                <span>Answer</span>
+                <code id="auditEventId">audit: pending</code>
+              </div>
+              <p id="answerText">نفذ استعلامًا لعرض الإجابة والاستشهادات.</p>
+              <small id="disclaimerText"></small>
+            </article>
+
+            <article class="trace-surface">
+              <div class="section-title">
+                <span>Trace</span>
+                <code id="modelRoute">model: pending</code>
+              </div>
+              <dl class="trace-list" id="traceList"></dl>
+            </article>
+          </div>
+
+          <div class="citations" id="citations"></div>
+        </section>
+
+        <section class="ops-grid" id="ops">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Readiness</p>
+                <h2>حالة الخدمات</h2>
+              </div>
+              <button id="refreshReady" type="button" title="Refresh readiness">⟳</button>
+            </div>
+            <div class="dependency-list" id="dependencyList"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Evaluation</p>
+                <h2>بوابة التقييم</h2>
+              </div>
+              <button id="runEval" type="button" title="Run evaluation">▶</button>
+            </div>
+            <div class="eval-summary" id="evalSummary">لم يتم تشغيل التقييم من الواجهة بعد.</div>
+          </article>
+
+          <article class="panel" id="reviews">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Human Review</p>
+                <h2>طلبات المراجعة</h2>
+              </div>
+              <button id="loadReviews" type="button" title="Load pending reviews">☷</button>
+            </div>
+            <div class="review-queue" id="reviewQueue">لم يتم تحميل قائمة المراجعة بعد.</div>
+          </article>
+        </section>
+
+        <section class="panel" id="evidence">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Audit Lookup</p>
+              <h2>استرجاع حدث التدقيق</h2>
+            </div>
+            <button id="loadAudit" type="button" title="Load audit event">⌕</button>
+          </div>
+          <pre id="auditOutput">{}</pre>
+        </section>
+      </main>
+    </div>
+    <script src="/ui/app.js" type="module"></script>
+  </body>
+</html>

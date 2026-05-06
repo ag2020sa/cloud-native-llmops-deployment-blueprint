@@ -1,0 +1,241 @@
+{
+  "generated_at": "2026-05-06T14:12:40.995433+00:00",
+  "claim_boundary": "Local supply-chain evidence for portfolio/demo use. This is not a claim that images are published, signed, policy-enforced, or production scanned unless the corresponding tool evidence has status=completed.",
+  "target_image": "ghcr.io/example/llmops-rag-api:0.1.0",
+  "sbom": {
+    "format": "cyclonedx-like-json",
+    "components": [
+      {
+        "type": "library",
+        "name": "fastapi",
+        "version": "0.110",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "uvicorn[standard]",
+        "version": "0.27",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "pydantic",
+        "version": "2.6",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "pydantic-settings",
+        "version": "2.2",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "python-dotenv",
+        "version": "1.0",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "httpx",
+        "version": "0.27",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "PyYAML",
+        "version": "6.0",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "PyJWT[crypto]",
+        "version": "2.8",
+        "scope": "required",
+        "evidence": "requirements.txt"
+      },
+      {
+        "type": "library",
+        "name": "pytest",
+        "version": "8.0",
+        "scope": "development_or_optional",
+        "evidence": "requirements-dev.txt"
+      },
+      {
+        "type": "library",
+        "name": "pytest-cov",
+        "version": "4.1",
+        "scope": "development_or_optional",
+        "evidence": "requirements-dev.txt"
+      },
+      {
+        "type": "library",
+        "name": "ruff",
+        "version": "0.4",
+        "scope": "development_or_optional",
+        "evidence": "requirements-dev.txt"
+      },
+      {
+        "type": "library",
+        "name": "mypy",
+        "version": "1.8",
+        "scope": "development_or_optional",
+        "evidence": "requirements-dev.txt"
+      },
+      {
+        "type": "library",
+        "name": "bandit",
+        "version": "1.7",
+        "scope": "development_or_optional",
+        "evidence": "requirements-dev.txt"
+      },
+      {
+        "type": "library",
+        "name": "pip-audit",
+        "version": "2.7",
+        "scope": "development_or_optional",
+        "evidence": "requirements-dev.txt"
+      },
+      {
+        "type": "library",
+        "name": "sentence-transformers",
+        "version": "3.0",
+        "scope": "development_or_optional",
+        "evidence": "requirements-optional.txt"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "Dockerfile",
+        "sha256": "2740410243b17136cb10e349bfeabb464e53ca2cf93a454f3b758a1c76c5eb2a"
+      },
+      {
+        "path": "docker-compose.yml",
+        "sha256": "633f4d7ed9f707cc3df0b81821ae655484b66f7f4d2651ae836381fd055599c1"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "d9c5969c08f922b6c5e3d6607490c1eb630e22b6a77cb852bca479217c23d881"
+      },
+      {
+        "path": "requirements.txt",
+        "sha256": "145a91af3e05596a411b58c3e377a98d8c0e566a41829a062129112d4557a13d"
+      },
+      {
+        "path": "requirements-dev.txt",
+        "sha256": "f20ebf70f85abb37fef372c854759fd746d52418bcbb573104e116655ea30685"
+      },
+      {
+        "path": "requirements-optional.txt",
+        "sha256": "d33897f91c7c75becff9e8ddb59142b3360dc18f515e2594ee8216629553234d"
+      }
+    ],
+    "compose_images": [
+      {
+        "service": "postgres",
+        "image": "postgres:16-alpine",
+        "pinned": true
+      },
+      {
+        "service": "qdrant",
+        "image": "qdrant/qdrant:v1.17.1@sha256:94728574965d17c6485dd361aa3c0818b325b9016dac5ea6afec7b4b2700865f",
+        "pinned": true
+      },
+      {
+        "service": "redis",
+        "image": "redis:7-alpine",
+        "pinned": true
+      }
+    ]
+  },
+  "tool_availability": {
+    "syft": {
+      "available": false,
+      "path": null
+    },
+    "trivy": {
+      "available": false,
+      "path": null
+    },
+    "cosign": {
+      "available": false,
+      "path": null
+    },
+    "docker": {
+      "available": true,
+      "path": "/usr/bin/docker",
+      "version": {
+        "command": [
+          "/usr/bin/docker",
+          "version",
+          "--format",
+          "{{.Server.Version}}"
+        ],
+        "returncode": 0,
+        "stdout": "29.4.1",
+        "stderr": ""
+      }
+    }
+  },
+  "docker_image": {
+    "status": "inspected",
+    "tool": "docker",
+    "image": "ghcr.io/example/llmops-rag-api:0.1.0",
+    "id": "sha256:8f98e0c4a727507ec7cf56a9db6b093eac91910facebe324cb67bec4d9e3dccf",
+    "repo_tags": [
+      "ghcr.io/example/llmops-rag-api:0.1.0"
+    ],
+    "repo_digests": [
+      "ghcr.io/example/llmops-rag-api@sha256:8f98e0c4a727507ec7cf56a9db6b093eac91910facebe324cb67bec4d9e3dccf"
+    ],
+    "created": "2026-05-06T16:48:21.763714624+03:00",
+    "architecture": "amd64",
+    "os": "linux",
+    "size_bytes": 75721960,
+    "healthcheck": {
+      "Test": [
+        "CMD-SHELL",
+        "curl -f http://localhost:8000/health || exit 1"
+      ],
+      "Interval": 30000000000,
+      "Timeout": 5000000000,
+      "StartPeriod": 10000000000,
+      "Retries": 3
+    }
+  },
+  "syft_sbom": {
+    "status": "tool_missing",
+    "tool": "syft",
+    "image": "ghcr.io/example/llmops-rag-api:0.1.0"
+  },
+  "image_scan": {
+    "status": "tool_missing",
+    "tool": "trivy",
+    "target_image": "ghcr.io/example/llmops-rag-api:0.1.0",
+    "execution": {
+      "status": "tool_missing",
+      "tool": "trivy",
+      "image": "ghcr.io/example/llmops-rag-api:0.1.0"
+    },
+    "notes": "Install Trivy in CI or locally for real container vulnerability scanning.",
+    "warnings": []
+  },
+  "image_signing": {
+    "status": "tool_missing",
+    "tool": "cosign",
+    "target_image": "ghcr.io/example/llmops-rag-api:0.1.0",
+    "execution": {
+      "status": "tool_missing",
+      "tool": "cosign",
+      "image": "ghcr.io/example/llmops-rag-api:0.1.0"
+    },
+    "notes": "Use keyless or KMS-backed cosign signing after image build and registry push."
+  }
+}

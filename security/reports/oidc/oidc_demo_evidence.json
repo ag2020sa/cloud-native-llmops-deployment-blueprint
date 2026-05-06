@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-05-06T14:12:40.845209+00:00",
+  "status": "ok",
+  "claim_boundary": "Local Keycloak OIDC configuration evidence only. This is not a production SSO deployment, managed IdP tenant, or compliance certification.",
+  "realm_path": "configs/keycloak/llmops-demo-realm.json",
+  "compose_path": "docker-compose.keycloak.yml",
+  "realm": "llmops-demo",
+  "issuer": "http://localhost:18082/realms/llmops-demo",
+  "jwks_url": "http://localhost:18082/realms/llmops-demo/protocol/openid-connect/certs",
+  "audience": "llmops-api",
+  "roles": [
+    "admin",
+    "evaluator",
+    "rag_user",
+    "security_admin",
+    "viewer"
+  ],
+  "clients": [
+    "llmops-api"
+  ],
+  "demo_users": [
+    "demo-admin",
+    "demo-viewer"
+  ],
+  "compose_image": "quay.io/keycloak/keycloak:26.0.7",
+  "findings": []
+}

@@ -1,0 +1,17 @@
+observability:
+  service_name: cloud-native-llmops-rag
+  traces: true
+  metrics: true
+  logs: true
+  audit_logs: true
+  cost_monitoring: true
+  model_quality_monitoring: true
+attributes:
+  include_model_version: true
+  include_prompt_version: true
+  include_index_version: true
+  include_tenant_id: true
+  include_audit_event_id: true
+redaction:
+  redact_prompts_in_logs: true
+  redact_pii: true

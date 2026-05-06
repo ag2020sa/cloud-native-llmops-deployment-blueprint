@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-05-06T15:05:57.001990+00:00",
+  "status": "runtime_queried",
+  "claim_boundary": "Kubernetes runtime evidence report. Do not claim deployed runtime unless this report contains a queried cluster, namespace, pods, and service readiness evidence.",
+  "tools": {
+    "docker": {
+      "available": true,
+      "path": "/usr/bin/docker",
+      "version": {
+        "command": [
+          "docker",
+          "version",
+          "--format",
+          "{{.Server.Version}}"
+        ],
+        "returncode": 0,
+        "stdout": "29.4.1",
+        "stderr": ""
+      }
+    },
+    "kubectl": {
+      "available": true,
+      "path": "/home/pc/.local/bin/kubectl",
+      "version": {
+        "command": [
+          "kubectl",
+          "version",
+          "--client=true",
+          "--output=json"
+        ],
+        "returncode": 0,
+        "stdout": "{\n  \"clientVersion\": {\n    \"major\": \"1\",\n    \"minor\": \"36\",\n    \"gitVersion\": \"v1.36.0\",\n    \"gitCommit\": \"ecf6decece6a6de25a57aad9ba90b6ce580f6f78\",\n    \"gitTreeState\": \"clean\",\n    \"buildDate\": \"2026-04-22T13:54:45Z\",\n    \"goVersion\": \"go1.26.2\",\n    \"compiler\": \"gc\",\n    \"platform\": \"linux/amd64\"\n  },\n  \"kustomizeVersion\": \"v5.8.1\"\n}",
+        "stderr": ""
+      }
+    },
+    "kind": {
+      "available": true,
+      "path": "/home/pc/.local/bin/kind",
+      "version": {
+        "command": [
+          "kind",
+          "version"
+        ],
+        "returncode": 0,
+        "stdout": "kind v0.31.0 go1.25.5 linux/amd64",
+        "stderr": ""
+      }
+    },
+    "minikube": {
+      "available": false
+    },
+    "helm": {
+      "available": true,
+      "path": "/home/pc/.local/bin/helm",
+      "version": {
+        "command": [
+          "helm",
+          "version",
+          "--short"
+        ],
+        "returncode": 0,
+        "stdout": "v4.1.4+g05fa379",
+        "stderr": ""
+      }
+    }
+  },
+  "render": {
+    "status": "passed",
+    "renders": {
+      "dev": {
+        "command": [
+          "/home/pc/.local/bin/kubectl",
+          "kustomize",
+          "k8s/overlays/dev"
+        ],
+        "returncode": 0,
+        "stdout": "es:\n      - ReadWriteOnce\n      resources:\n        requests:\n          storage: 10Gi\n---\napiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  labels:\n    environment: dev\n  name: qdrant\n  namespace: llmops-rag\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: qdrant\n      environment: dev\n  serviceName: qdrant\n  template:\n    metadata:\n      labels:\n        app: qdrant\n        app.kubernetes.io/network-scope: platform-dependency\n        environment: dev\n    spec:\n      containers:\n      - image: qdrant/qdrant:v1.17.1@sha256:94728574965d17c6485dd361aa3c0818b325b9016dac5ea6afec7b4b2700865f\n        name: qdrant\n        ports:\n        - containerPort: 6333\n        volumeMounts:\n        - mountPath: /qdrant/storage\n          name: data\n  volumeClaimTemplates:\n  - metadata:\n      labels:\n        environment: dev\n      name: data\n    spec:\n      accessModes:\n      - ReadWriteOnce\n      resources:\n        requests:\n          storage: 10Gi\n---\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  labels:\n    environment: dev\n  name: llmops-rag-api\n  namespace: llmops-rag\nspec:\n  maxReplicas: 10\n  metrics:\n  - resource:\n      name: cpu\n      target:\n        averageUtilization: 70\n        type: Utilization\n    type: Resource\n  minReplicas: 2\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: llmops-rag-api\n---\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  annotations:\n    nginx.ingress.kubernetes.io/proxy-body-size: 10m\n    nginx.ingress.kubernetes.io/ssl-redirect: \"true\"\n  labels:\n    environment: dev\n  name: llmops-rag-api\n  namespace: llmops-rag\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: llmops-rag.example.com\n    http:\n      paths:\n      - backend:\n          service:\n            name: llmops-rag-api\n            port:\n              number: 80\n        path: /\n        pathType: Prefix\n  tls:\n  - hosts:\n    - llmops-rag.example.com\n    secretName: llmops-rag-tls\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: dev\n  name: allow-api-egress-to-platform-dependencies\n  namespace: llmops-rag\nspec:\n  egress:\n  - ports:\n    - port: 53\n      protocol: UDP\n    - port: 53\n      protocol: TCP\n    to:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: kube-system\n  - ports:\n    - port: 6379\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: redis\n          environment: dev\n  - ports:\n    - port: 5432\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: postgres\n          environment: dev\n  - ports:\n    - port: 6333\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: qdrant\n          environment: dev\n  podSelector:\n    matchLabels:\n      app: llmops-rag-api\n      environment: dev\n  policyTypes:\n  - Egress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: dev\n  name: allow-api-ingress\n  namespace: llmops-rag\nspec:\n  ingress:\n  - from:\n    - namespaceSelector: {}\n    ports:\n    - port: 8000\n      protocol: TCP\n  podSelector:\n    matchLabels:\n      app: llmops-rag-api\n      environment: dev\n  policyTypes:\n  - Ingress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: dev\n  name: allow-platform-dependency-ingress-from-api\n  namespace: llmops-rag\nspec:\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: llmops-rag-api\n          environment: dev\n    ports:\n    - port: 6379\n      protocol: TCP\n    - port: 5432\n      protocol: TCP\n    - port: 6333\n      protocol: TCP\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/network-scope: platform-dependency\n      environment: dev\n  policyTypes:\n  - Ingress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: dev\n  name: llmops-rag-default-deny\n  namespace: llmops-rag\nspec:\n  podSelector: {}\n  policyTypes:\n  - Ingress\n  - Egress",
+        "stderr": ""
+      },
+      "staging": {
+        "command": [
+          "/home/pc/.local/bin/kubectl",
+          "kustomize",
+          "k8s/overlays/staging"
+        ],
+        "returncode": 0,
+        "stdout": "   storage: 10Gi\n---\napiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  labels:\n    environment: staging\n  name: qdrant\n  namespace: llmops-rag\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: qdrant\n      environment: staging\n  serviceName: qdrant\n  template:\n    metadata:\n      labels:\n        app: qdrant\n        app.kubernetes.io/network-scope: platform-dependency\n        environment: staging\n    spec:\n      containers:\n      - image: qdrant/qdrant:v1.17.1@sha256:94728574965d17c6485dd361aa3c0818b325b9016dac5ea6afec7b4b2700865f\n        name: qdrant\n        ports:\n        - containerPort: 6333\n        volumeMounts:\n        - mountPath: /qdrant/storage\n          name: data\n  volumeClaimTemplates:\n  - metadata:\n      labels:\n        environment: staging\n      name: data\n    spec:\n      accessModes:\n      - ReadWriteOnce\n      resources:\n        requests:\n          storage: 10Gi\n---\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  labels:\n    environment: staging\n  name: llmops-rag-api\n  namespace: llmops-rag\nspec:\n  maxReplicas: 10\n  metrics:\n  - resource:\n      name: cpu\n      target:\n        averageUtilization: 70\n        type: Utilization\n    type: Resource\n  minReplicas: 2\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: llmops-rag-api\n---\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  annotations:\n    nginx.ingress.kubernetes.io/proxy-body-size: 10m\n    nginx.ingress.kubernetes.io/ssl-redirect: \"true\"\n  labels:\n    environment: staging\n  name: llmops-rag-api\n  namespace: llmops-rag\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: llmops-rag.example.com\n    http:\n      paths:\n      - backend:\n          service:\n            name: llmops-rag-api\n            port:\n              number: 80\n        path: /\n        pathType: Prefix\n  tls:\n  - hosts:\n    - llmops-rag.example.com\n    secretName: llmops-rag-tls\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: staging\n  name: allow-api-egress-to-platform-dependencies\n  namespace: llmops-rag\nspec:\n  egress:\n  - ports:\n    - port: 53\n      protocol: UDP\n    - port: 53\n      protocol: TCP\n    to:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: kube-system\n  - ports:\n    - port: 6379\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: redis\n          environment: staging\n  - ports:\n    - port: 5432\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: postgres\n          environment: staging\n  - ports:\n    - port: 6333\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: qdrant\n          environment: staging\n  podSelector:\n    matchLabels:\n      app: llmops-rag-api\n      environment: staging\n  policyTypes:\n  - Egress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: staging\n  name: allow-api-ingress\n  namespace: llmops-rag\nspec:\n  ingress:\n  - from:\n    - namespaceSelector: {}\n    ports:\n    - port: 8000\n      protocol: TCP\n  podSelector:\n    matchLabels:\n      app: llmops-rag-api\n      environment: staging\n  policyTypes:\n  - Ingress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: staging\n  name: allow-platform-dependency-ingress-from-api\n  namespace: llmops-rag\nspec:\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: llmops-rag-api\n          environment: staging\n    ports:\n    - port: 6379\n      protocol: TCP\n    - port: 5432\n      protocol: TCP\n    - port: 6333\n      protocol: TCP\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/network-scope: platform-dependency\n      environment: staging\n  policyTypes:\n  - Ingress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: staging\n  name: llmops-rag-default-deny\n  namespace: llmops-rag\nspec:\n  podSelector: {}\n  policyTypes:\n  - Ingress\n  - Egress",
+        "stderr": ""
+      },
+      "prod": {
+        "command": [
+          "/home/pc/.local/bin/kubectl",
+          "kustomize",
+          "k8s/overlays/prod"
+        ],
+        "returncode": 0,
+        "stdout": "riteOnce\n      resources:\n        requests:\n          storage: 10Gi\n---\napiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  labels:\n    environment: prod\n  name: qdrant\n  namespace: llmops-rag\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: qdrant\n      environment: prod\n  serviceName: qdrant\n  template:\n    metadata:\n      labels:\n        app: qdrant\n        app.kubernetes.io/network-scope: platform-dependency\n        environment: prod\n    spec:\n      containers:\n      - image: qdrant/qdrant:v1.17.1@sha256:94728574965d17c6485dd361aa3c0818b325b9016dac5ea6afec7b4b2700865f\n        name: qdrant\n        ports:\n        - containerPort: 6333\n        volumeMounts:\n        - mountPath: /qdrant/storage\n          name: data\n  volumeClaimTemplates:\n  - metadata:\n      labels:\n        environment: prod\n      name: data\n    spec:\n      accessModes:\n      - ReadWriteOnce\n      resources:\n        requests:\n          storage: 10Gi\n---\napiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  labels:\n    environment: prod\n  name: llmops-rag-api\n  namespace: llmops-rag\nspec:\n  maxReplicas: 10\n  metrics:\n  - resource:\n      name: cpu\n      target:\n        averageUtilization: 70\n        type: Utilization\n    type: Resource\n  minReplicas: 2\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: llmops-rag-api\n---\napiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  annotations:\n    nginx.ingress.kubernetes.io/proxy-body-size: 10m\n    nginx.ingress.kubernetes.io/ssl-redirect: \"true\"\n  labels:\n    environment: prod\n  name: llmops-rag-api\n  namespace: llmops-rag\nspec:\n  ingressClassName: nginx\n  rules:\n  - host: llmops-rag.example.com\n    http:\n      paths:\n      - backend:\n          service:\n            name: llmops-rag-api\n            port:\n              number: 80\n        path: /\n        pathType: Prefix\n  tls:\n  - hosts:\n    - llmops-rag.example.com\n    secretName: llmops-rag-tls\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: prod\n  name: allow-api-egress-to-platform-dependencies\n  namespace: llmops-rag\nspec:\n  egress:\n  - ports:\n    - port: 53\n      protocol: UDP\n    - port: 53\n      protocol: TCP\n    to:\n    - namespaceSelector:\n        matchLabels:\n          kubernetes.io/metadata.name: kube-system\n  - ports:\n    - port: 6379\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: redis\n          environment: prod\n  - ports:\n    - port: 5432\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: postgres\n          environment: prod\n  - ports:\n    - port: 6333\n      protocol: TCP\n    to:\n    - podSelector:\n        matchLabels:\n          app: qdrant\n          environment: prod\n  podSelector:\n    matchLabels:\n      app: llmops-rag-api\n      environment: prod\n  policyTypes:\n  - Egress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: prod\n  name: allow-api-ingress\n  namespace: llmops-rag\nspec:\n  ingress:\n  - from:\n    - namespaceSelector: {}\n    ports:\n    - port: 8000\n      protocol: TCP\n  podSelector:\n    matchLabels:\n      app: llmops-rag-api\n      environment: prod\n  policyTypes:\n  - Ingress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: prod\n  name: allow-platform-dependency-ingress-from-api\n  namespace: llmops-rag\nspec:\n  ingress:\n  - from:\n    - podSelector:\n        matchLabels:\n          app: llmops-rag-api\n          environment: prod\n    ports:\n    - port: 6379\n      protocol: TCP\n    - port: 5432\n      protocol: TCP\n    - port: 6333\n      protocol: TCP\n  podSelector:\n    matchLabels:\n      app.kubernetes.io/network-scope: platform-dependency\n      environment: prod\n  policyTypes:\n  - Ingress\n---\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  labels:\n    environment: prod\n  name: llmops-rag-default-deny\n  namespace: llmops-rag\nspec:\n  podSelector: {}\n  policyTypes:\n  - Ingress\n  - Egress",
+        "stderr": ""
+      }
+    }
+  },
+  "cluster": {
+    "status": "queried",
+    "context": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "config",
+        "current-context"
+      ],
+      "returncode": 0,
+      "stdout": "kind-llmops-blueprint",
+      "stderr": ""
+    },
+    "nodes": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "get",
+        "nodes",
+        "-o",
+        "wide"
+      ],
+      "returncode": 0,
+      "stdout": "NAME                             STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION      CONTAINER-RUNTIME\nllmops-blueprint-control-plane   Ready    control-plane   3h39m   v1.35.0   172.21.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.17.0-22-generic   containerd://2.2.0",
+      "stderr": ""
+    },
+    "namespace": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "get",
+        "namespace",
+        "llmops-rag"
+      ],
+      "returncode": 0,
+      "stdout": "NAME         STATUS   AGE\nllmops-rag   Active   3h38m",
+      "stderr": ""
+    },
+    "pods": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "get",
+        "pods",
+        "-n",
+        "llmops-rag",
+        "-o",
+        "wide"
+      ],
+      "returncode": 0,
+      "stdout": "NAME                              READY   STATUS    RESTARTS   AGE     IP            NODE                             NOMINATED NODE   READINESS GATES\nllmops-rag-api-66d5847456-l8jnj   1/1     Running   0          44s     10.244.0.36   llmops-blueprint-control-plane   <none>           <none>\nllmops-rag-api-66d5847456-vjmls   1/1     Running   0          56s     10.244.0.35   llmops-blueprint-control-plane   <none>           <none>\npostgres-0                        1/1     Running   0          3h32m   10.244.0.13   llmops-blueprint-control-plane   <none>           <none>\nqdrant-0                          1/1     Running   0          3h32m   10.244.0.14   llmops-blueprint-control-plane   <none>           <none>\nredis-6fc4f79cf9-sdk47            1/1     Running   0          3h32m   10.244.0.12   llmops-blueprint-control-plane   <none>           <none>",
+      "stderr": ""
+    },
+    "services": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "get",
+        "services",
+        "-n",
+        "llmops-rag",
+        "-o",
+        "wide"
+      ],
+      "returncode": 0,
+      "stdout": "NAME             TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE     SELECTOR\nllmops-rag-api   ClusterIP   10.96.254.3     <none>        80/TCP     3h38m   app=llmops-rag-api,environment=dev\npostgres         ClusterIP   10.96.43.22     <none>        5432/TCP   3h38m   app=postgres,environment=dev\nqdrant           ClusterIP   10.96.91.228    <none>        6333/TCP   3h38m   app=qdrant,environment=dev\nredis            ClusterIP   10.96.136.204   <none>        6379/TCP   3h38m   app=redis,environment=dev",
+      "stderr": ""
+    },
+    "endpoints": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "get",
+        "endpoints",
+        "-n",
+        "llmops-rag"
+      ],
+      "returncode": 0,
+      "stdout": "NAME             ENDPOINTS                           AGE\nllmops-rag-api   10.244.0.35:8000,10.244.0.36:8000   3h38m\npostgres         10.244.0.13:5432                    3h38m\nqdrant           10.244.0.14:6333                    3h38m\nredis            10.244.0.12:6379                    3h38m",
+      "stderr": "Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+    },
+    "api_readiness": {
+      "command": [
+        "/home/pc/.local/bin/kubectl",
+        "exec",
+        "-n",
+        "llmops-rag",
+        "deployment/llmops-rag-api",
+        "--",
+        "python",
+        "-c",
+        "import json, urllib.request; data=json.loads(urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5).read()); print(json.dumps(data, ensure_ascii=False, sort_keys=True))"
+      ],
+      "returncode": 0,
+      "stdout": "{\"dependencies\": {\"human_review_store\": {\"detail\": \"backend=postgres; human_review_requests\", \"status\": \"ok\"}, \"model_gateway\": {\"detail\": \"provider=mock\", \"status\": \"ok\"}, \"postgres\": {\"detail\": null, \"status\": \"ok\"}, \"qdrant\": {\"detail\": null, \"status\": \"ok\"}, \"redis\": {\"detail\": null, \"status\": \"ok\"}, \"required_config\": {\"detail\": \"audit_store=hash-chain-jsonl; retention_days=90; tamper_evident=True\", \"status\": \"ok\"}}, \"environment\": \"dev\", \"service\": \"cloud-native-llmops-rag\", \"status\": \"ready\"}",
+      "stderr": ""
+    }
+  },
+  "next_action": "Capture screenshots and readiness output from the running cluster."
+}

@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-05-06T15:01:45.777813+00:00",
+  "claim_boundary": "Synthetic demo source-intake evidence; not official legal source validation.",
+  "manifest_path": "data/source_manifests/demo_sources.yaml",
+  "parser_evidence": {
+    "sample_document": "data/sample_docs/saudi_hr_policy_sample.md",
+    "supported_extensions": [
+      ".docx",
+      ".markdown",
+      ".md",
+      ".pdf",
+      ".text",
+      ".txt"
+    ],
+    "parser_name": "builtin-utf8-text",
+    "parser_version": "v1",
+    "source_format": "md",
+    "page_count": null,
+    "paragraph_count": null,
+    "characters_extracted": 511
+  },
+  "sources_loaded": 6,
+  "sources": [
+    {
+      "source_id": "demo_hr_policy",
+      "document_title": "Demo HR Policy",
+      "classification": "synthetic_demo",
+      "source_version": "v1",
+      "checksum": "ebd4191b8d939becaa1078ec2b7cde43bf773b5877c8cd26154c2e51de2d5fe8",
+      "retrieved_at": "2026-05-06",
+      "source_freshness": "demo",
+      "chunk_count": 1,
+      "chunk_hashes": [
+        "ebd4191b8d939becaa1078ec2b7cde43bf773b5877c8cd26154c2e51de2d5fe8"
+      ]
+    },
+    {
+      "source_id": "demo_security_policy",
+      "document_title": "Demo Security Policy",
+      "classification": "synthetic_demo",
+      "source_version": "v1",
+      "checksum": "073cee8917ce3ce7fc60c119f8f8bb2a3a9963950e9d8ab298120f166a52c9f3",
+      "retrieved_at": "2026-05-06",
+      "source_freshness": "demo",
+      "chunk_count": 1,
+      "chunk_hashes": [
+        "073cee8917ce3ce7fc60c119f8f8bb2a3a9963950e9d8ab298120f166a52c9f3"
+      ]
+    },
+    {
+      "source_id": "demo_model_gateway_policy",
+      "document_title": "Demo Model Gateway Policy",
+      "classification": "synthetic_demo",
+      "source_version": "v1",
+      "checksum": "7d71e73affea781437ab799b2f3d7b84cae82d2574638209ade3a4d74b93a4b6",
+      "retrieved_at": "2026-05-06",
+      "source_freshness": "demo",
+      "chunk_count": 1,
+      "chunk_hashes": [
+        "7d71e73affea781437ab799b2f3d7b84cae82d2574638209ade3a4d74b93a4b6"
+      ]
+    },
+    {
+      "source_id": "demo_evaluation_policy",
+      "document_title": "Demo Evaluation Policy",
+      "classification": "synthetic_demo",
+      "source_version": "v1",
+      "checksum": "0eee9d726f094ec42998a71e2f3b547e2be894c5ac32224f3afd0b79985e5b8b",
+      "retrieved_at": "2026-05-06",
+      "source_freshness": "demo",
+      "chunk_count": 1,
+      "chunk_hashes": [
+        "0eee9d726f094ec42998a71e2f3b547e2be894c5ac32224f3afd0b79985e5b8b"
+      ]
+    },
+    {
+      "source_id": "demo_runtime_policy",
+      "document_title": "Demo Runtime Readiness Policy",
+      "classification": "synthetic_demo",
+      "source_version": "v1",
+      "checksum": "1a60c7e28a6e9f52040dfcca5c280280f41f1a0eed81c9f5236a137cd172a79e",
+      "retrieved_at": "2026-05-06",
+      "source_freshness": "demo",
+      "chunk_count": 1,
+      "chunk_hashes": [
+        "1a60c7e28a6e9f52040dfcca5c280280f41f1a0eed81c9f5236a137cd172a79e"
+      ]
+    },
+    {
+      "source_id": "demo_audit_policy",
+      "document_title": "Demo Audit Retention Policy",
+      "classification": "synthetic_demo",
+      "source_version": "v1",
+      "checksum": "ec2b8490ee5559c09bc2fd8023f8d14774a51a9c7074ff3e045b162f5e42930e",
+      "retrieved_at": "2026-05-06",
+      "source_freshness": "demo",
+      "chunk_count": 1,
+      "chunk_hashes": [
+        "ec2b8490ee5559c09bc2fd8023f8d14774a51a9c7074ff3e045b162f5e42930e"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+flowchart LR
+    U[Users / Clients] --> GW[API Gateway / WAF / RBAC]
+    GW --> API[FastAPI Backend]
+    API --> ORCH[Agent / Workflow Orchestrator]
+    ORCH --> RAG[RAG Pipeline]
+    RAG --> QDRANT[(Qdrant Vector DB)]
+    RAG --> PG[(PostgreSQL Metadata)]
+    RAG --> REDIS[(Redis Cache)]
+    ORCH --> POL[Guardrails / Policy Engine]
+    ORCH --> LLMGW[LLM Gateway / Model Gateway]
+    LLMGW --> LOCAL[Local Model Serving]
+    LLMGW --> EXT[External Provider Adapter]
+    POL --> HITL[Human-in-the-loop Approval]
+    LLMGW --> OBS[Observability / OpenTelemetry]
+    API --> OBS
+    RAG --> OBS
+    OBS --> DASH[Dashboards / Audit Logs / SLO]

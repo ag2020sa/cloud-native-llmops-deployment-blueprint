@@ -1,0 +1,57 @@
+[project]
+name = "cloud-native-llmops-rag"
+version = "0.1.0"
+description = "Implementation scaffold for secure Arabic RAG / LLMOps deployment blueprint"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "python-dotenv>=1.0",
+    "httpx>=0.27",
+    "PyYAML>=6.0",
+    "PyJWT[crypto]>=2.8",
+    "psycopg[binary]>=3.2",
+    "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "bandit>=1.7",
+    "pip-audit>=2.7",
+]
+parsers = [
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+]
+embeddings = [
+    "sentence-transformers>=3.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true

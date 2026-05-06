@@ -1,0 +1,12 @@
+resources:
+  - ../../base
+
+namespace: llmops-rag
+
+labels:
+  - pairs:
+      environment: prod
+    includeSelectors: true
+
+patches:
+  - path: patch-configmap.yaml

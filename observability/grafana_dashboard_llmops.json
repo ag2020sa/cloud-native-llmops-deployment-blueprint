@@ -1,0 +1,30 @@
+{
+  "title": "LLMOps RAG Dashboard - Scaffold",
+  "panels": [
+    {
+      "title": "Request Rate",
+      "type": "timeseries"
+    },
+    {
+      "title": "Latency p95",
+      "type": "timeseries"
+    },
+    {
+      "title": "Model Provider Usage",
+      "type": "piechart"
+    },
+    {
+      "title": "Citation Accuracy",
+      "type": "stat"
+    },
+    {
+      "title": "Prompt Injection Alerts",
+      "type": "stat"
+    },
+    {
+      "title": "Cost per Request",
+      "type": "timeseries"
+    }
+  ],
+  "schemaVersion": 39
+}

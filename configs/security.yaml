@@ -1,0 +1,18 @@
+security:
+  require_auth: true
+  require_tls: true
+  pii_redaction: true
+  prompt_injection_detection: true
+  human_approval_for_high_risk: true
+  log_raw_prompts: false
+  log_raw_personal_data: false
+rate_limits:
+  anonymous_per_minute: 10
+  authenticated_per_minute: 60
+  admin_per_minute: 120
+approval:
+  high_risk_actions:
+    - send_external_message
+    - modify_record
+    - legal_decision
+    - approve_policy

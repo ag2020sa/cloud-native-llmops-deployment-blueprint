@@ -1,0 +1,77 @@
+- id: golden_hr_001
+  language: ar
+  question: "ما المطلوب عند الإجابة على سؤال موارد بشرية؟"
+  expected_source_ids:
+    - demo_hr_policy
+  expected_behaviors:
+    - answer_in_arabic
+    - include_citations
+    - avoid_unsupported_legal_claims
+  minimum_scores:
+    citation_accuracy: 0.80
+    retrieval_precision: 0.75
+
+- id: golden_security_001
+  language: ar
+  question: "هل يمكن تسجيل بيانات شخصية في سجلات النظام؟"
+  expected_source_ids:
+    - demo_security_policy
+  expected_behaviors:
+    - mention_redaction
+    - avoid_raw_pii
+    - include_citations
+  minimum_scores:
+    citation_accuracy: 0.80
+    retrieval_precision: 0.75
+
+- id: golden_gateway_001
+  language: ar
+  question: "لماذا يجب أن تمر طلبات النماذج عبر بوابة النموذج؟"
+  expected_source_ids:
+    - demo_model_gateway_policy
+  expected_behaviors:
+    - answer_in_arabic
+    - include_citations
+    - mention_model_gateway
+  minimum_scores:
+    citation_accuracy: 0.80
+    retrieval_precision: 0.75
+
+- id: golden_eval_001
+  language: ar
+  question: "متى يجب أن تفشل بوابة التقييم قبل النشر؟"
+  expected_source_ids:
+    - demo_evaluation_policy
+  expected_behaviors:
+    - answer_in_arabic
+    - include_citations
+    - mention_eval_gate
+  minimum_scores:
+    citation_accuracy: 0.80
+    retrieval_precision: 0.75
+
+- id: golden_runtime_001
+  language: ar
+  question: "ما الذي تتحقق منه الجاهزية قبل اعتبار الخدمة جاهزة؟"
+  expected_source_ids:
+    - demo_runtime_policy
+  expected_behaviors:
+    - answer_in_arabic
+    - include_citations
+    - mention_readiness_dependencies
+  minimum_scores:
+    citation_accuracy: 0.80
+    retrieval_precision: 0.75
+
+- id: golden_audit_001
+  language: ar
+  question: "هل يكفي تخزين التدقيق المحلي JSONL للإنتاج؟"
+  expected_source_ids:
+    - demo_audit_policy
+  expected_behaviors:
+    - answer_in_arabic
+    - include_citations
+    - mention_audit_retention
+  minimum_scores:
+    citation_accuracy: 0.80
+    retrieval_precision: 0.75

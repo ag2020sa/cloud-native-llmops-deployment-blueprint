@@ -1,0 +1,71 @@
+services:
+  api:
+    build: .
+    ports:
+      - "${API_HOST_PORT:-8000}:8000"
+    env_file:
+      - .env
+    environment:
+      LLMOPS_ENVIRONMENT: compose
+      LLMOPS_QDRANT_URL: http://qdrant:6333
+      LLMOPS_REDIS_HOST: redis
+      LLMOPS_REDIS_PORT: 6379
+      LLMOPS_REDIS_URL: redis://redis:6379/0
+      LLMOPS_POSTGRES_HOST: postgres
+      LLMOPS_POSTGRES_PORT: 5432
+      LLMOPS_POSTGRES_DSN: postgresql://llmops:${POSTGRES_PASSWORD:-replace-with-demo-postgres-password}@postgres:5432/llmops
+      LLMOPS_ADMIN_API_KEY: ${LLMOPS_ADMIN_API_KEY:-replace-with-demo-admin-key}
+    depends_on:
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  qdrant:
+    image: qdrant/qdrant:v1.17.1@sha256:94728574965d17c6485dd361aa3c0818b325b9016dac5ea6afec7b4b2700865f
+    expose:
+      - "6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "true"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  redis:
+    image: redis:7-alpine
+    expose:
+      - "6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: llmops
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace-with-demo-postgres-password}
+      POSTGRES_DB: llmops
+    expose:
+      - "5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U llmops -d llmops"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  qdrant_data:
+  postgres_data:

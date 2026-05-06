@@ -1,0 +1,25 @@
+default_provider: mock
+default_model: mock-arabic-rag-model
+providers:
+  mock:
+    enabled: true
+    type: local_mock
+  local_ollama:
+    enabled: false
+    endpoint_env: OLLAMA_BASE_URL
+    models:
+      - qwen2.5
+  vllm:
+    enabled: false
+    endpoint_env: VLLM_BASE_URL
+  external_openai:
+    enabled: false
+    api_key_secret_ref: openai-api-key
+routing:
+  fallback_order:
+    - mock
+    - local_ollama
+  policies:
+    max_tokens: 2048
+    timeout_seconds: 30
+    tenant_budget_required: true

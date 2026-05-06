@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llmops-rag-config
+  namespace: llmops-rag
+data:
+  LLMOPS_ENVIRONMENT: "k8s"
+  LLMOPS_LOG_LEVEL: "INFO"
+  LLMOPS_DEFAULT_MODEL_PROVIDER: "mock"
+  LLMOPS_DEFAULT_MODEL_NAME: "mock-arabic-rag-model"
+  LLMOPS_PROMPT_VERSION: "prompt-v1"
+  LLMOPS_QDRANT_URL: "http://qdrant:6333"
+  LLMOPS_REDIS_HOST: "redis"
+  LLMOPS_REDIS_PORT: "6379"
+  LLMOPS_REDIS_URL: "redis://redis:6379/0"
+  LLMOPS_POSTGRES_HOST: "postgres"
+  LLMOPS_POSTGRES_PORT: "5432"
+  LLMOPS_AUTH_MODE: "demo-api-key"
+  LLMOPS_OIDC_ADMIN_ROLE: "admin"
+  LLMOPS_AUDIT_STORE_MODE: "hash-chain-jsonl"
+  LLMOPS_HUMAN_REVIEW_STORE_MODE: "auto"
+  LLMOPS_HUMAN_REVIEW_QUEUE_PATH: "human_review_queue.json"
+  LLMOPS_HUMAN_REVIEW_TABLE_NAME: "human_review_requests"
+  LLMOPS_AUDIT_RETENTION_DAYS: "90"
+  LLMOPS_AUDIT_MIN_RETENTION_DAYS: "30"

@@ -1,0 +1,17 @@
+models:
+  embeddings:
+    - id: semantic-hash
+      provider: local
+      implementation: llmops_rag.rag.embeddings.SemanticHashEmbeddingProvider
+      status: implemented_baseline
+      dimensions: 64
+      production_claim: false
+      notes: "Lightweight deterministic semantic-hash provider for local portfolio mode."
+    - id: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      provider: local
+      implementation: llmops_rag.rag.embeddings.SentenceTransformersEmbeddingProvider
+      status: optional_adapter
+      dimensions: 384
+      production_claim: false
+      install: "pip install -r requirements-optional.txt"
+      notes: "Optional local multilingual embedding adapter. Disabled unless dependencies are installed and LLMOPS_EMBEDDING_PROVIDER=sentence-transformers."

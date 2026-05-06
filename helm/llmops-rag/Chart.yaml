@@ -1,0 +1,6 @@
+apiVersion: v2
+name: llmops-rag
+description: Helm chart for Cloud-Native LLMOps RAG API scaffold
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
